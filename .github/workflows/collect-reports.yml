@@ -40,7 +40,7 @@ jobs:
     steps:
       -
         name: Download test report artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           run-id: "${{ github.run_id }}"
           pattern: "*.report.*"
@@ -48,7 +48,7 @@ jobs:
           path: reports/
       -
         name: Install go-junit-report
-        uses: go-openapi/gh-actions/install/go-junit-report@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/install/go-junit-report@v1.4.22
       -
         name: Convert test reports to a merged JUnit XML
         # NOTE: codecov test reports only support JUnit format at this moment. See https://docs.codecov.com/docs/test-analytics.
@@ -64,7 +64,7 @@ jobs:
       -
         name: Upload test results to Codecov
         # This allows for using the test results UI on codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@v7.1.1
         with:
           files: '**/junit_report.xml'
           report_type: 'test_results'
@@ -73,7 +73,7 @@ jobs:
           verbose: true
       -
         name: Install go-ctrf-json-reporter
-        uses: go-openapi/gh-actions/install/go-ctrf-json-reporter@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/install/go-ctrf-json-reporter@v1.4.22
       -
         name: Convert test reports to CTRF JSON
         # description: |
@@ -127,7 +127,7 @@ jobs:
       # They also handle the storage of past test reports, so as to assess flaky tests.
       -
         name: Publish Test Summary Results
-        uses: ctrf-io/github-test-reporter@c2e2997afb89a9a515d83121ce7499e272630446 # v1.4.0
+        uses: ctrf-io/github-test-reporter@v1.4.0
         with:
           report-path: 'reports/ctrf_report_*.json'
           use-suite-name: true

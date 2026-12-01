@@ -98,9 +98,12 @@ jobs:
     secrets: inherit
 ```
 
-Recommended practice: pin to a commit SHA and let dependabot update it:
+Recommended practice: use .github/workflows/actions.lock to pin all action versions to commit SHAs.
+
 ```yaml
-uses: go-openapi/ci-workflows/.github/workflows/go-test.yml@b28a8b978a5ee5b7f4241ffafd6cc6163edb5dfd # v0.1.0
+gh actions-lock # to regenerate the lock file
+
+gh actions-lock --relock # to update references
 ```
 
 ### Fuzz Test Architecture
@@ -149,7 +152,7 @@ The `auto-merge.yml` workflow handles two bot types:
 
 ## Important Notes
 
-- All workflow action versions are pinned to commit SHAs for security
+- All workflow action versions are pinned to commit SHAs for security, using the actions.lock file
 - Permissions are explicitly granted at job level to follow least-privilege principle
 - This repo is a mono-repo (`go.work`) with a `sample-monorepo` submodule used to exercise the CI workflows against a multi-module layout; it's primarily YAML workflows
 - The `local-*` workflows serve as both tests and documentation of proper usage

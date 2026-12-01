@@ -6,7 +6,7 @@ When editing workflow files, follow the conventions documented in `.github/copil
 
 ## Key Rules
 
-- Pin all action versions to commit SHAs (e.g., `uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1`)
+- Use .github/workflows/actions.lock to pin all action versions to commit SHAs
 - Set minimal permissions at workflow level, elevate at job level only when needed
 - Use `${{ }}` with spaces inside braces in all expressions and `if:` conditions
 - Use `type: string` for boolean-like workflow inputs (never `type: boolean`)

@@ -68,11 +68,11 @@ jobs:
       pull-request-operation: ${{ steps.create-pull-request.outputs.pull-request-operation }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Identify all-time contributors to this repository
-        uses: github-community-projects/contributors@6bab24b098e0b692d679d59f97d73b9297c96c18 # v2.0.21
+        uses: github-community-projects/contributors@v2.0.21
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
@@ -120,7 +120,7 @@ jobs:
             } > "${file}"
           done
       - name: Configure bot credentials
-        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@v1.4.22
         id: bot-credentials
         # For go-openapi repos (using secrets: inherit):
         #   Falls back to: CI_BOT_APP_ID, CI_BOT_APP_PRIVATE_KEY, CI_BOT_GPG_PRIVATE_KEY, etc.
@@ -138,7 +138,7 @@ jobs:
           enable-tag-signing: "false"
       - name: Create a PR
         id: create-pull-request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
           commit-message: "doc: updated contributors file"
           branch: doc/contributors-bot
@@ -181,13 +181,13 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Auto-approve PR
         run: gh pr review --approve "$PR_URL"
       - name: Wait for all workflow runs to complete
-        uses: go-openapi/gh-actions/ci-jobs/wait-pending-jobs@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/wait-pending-jobs@v1.4.22
         with:
           pr-url: ${{ env.PR_URL }}
           github-token: ${{ secrets.GITHUB_TOKEN }}

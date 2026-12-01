@@ -122,13 +122,13 @@ jobs:
     steps:
       -
         name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       -
         name: Setup Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: stable
           check-latest: true
@@ -137,7 +137,7 @@ jobs:
       -
         name: Detect go mono-repo
         id: detect-monorepo
-        uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.4.22
 
   bump-release-single:
     name: Bump release (single module)
@@ -168,7 +168,7 @@ jobs:
     steps:
       -
         name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -197,7 +197,7 @@ jobs:
       -
         name: Determine next tag
         id: bump-release
-        uses: go-openapi/gh-actions/ci-jobs/next-tag@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/next-tag@v1.4.22
         with:
           bump-patch: ${{ steps.bump-check.outputs.bump-patch }}
           bump-minor: ${{ steps.bump-check.outputs.bump-minor }}
@@ -233,7 +233,7 @@ jobs:
       -
         name: Checkout repository
         if: ${{ needs.prepare-modules.outputs.pull-request-operation  != 'none' && needs.prepare-modules.outputs.pull-request-operation != 'closed' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       -
@@ -295,14 +295,14 @@ jobs:
     steps:
       -
         name: Checkout code (fresh after PR merge)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           # Fetch the latest code after the PR has been merged
           ref: ${{ github.ref }}
       -
         name: Setup Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version: stable
           check-latest: true
@@ -311,7 +311,7 @@ jobs:
       -
         name: Configure bot credentials
         if: ${{ inputs.enable-tag-signing == 'true' }}
-        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@285d940659e17cd0e2946a1ecd3b90c4d326def7 # v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@v1.4.22
         # This is using the GPG signature of bot-go-openapi.
         #
         # For go-openapi repos (using secrets: inherit):

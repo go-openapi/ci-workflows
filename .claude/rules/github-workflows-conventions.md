@@ -116,19 +116,13 @@ For steps, YAML arrays are formatted with the following indentation:
 
 ### Version Pinning using SHAs
 
-**REQUIRED**: Always pin action versions to commit SHAs:
+**REQUIRED**: Always pin action versions to commit SHAs using the actions.lock file:
 
 > Runs must be repeatable with known pinned version. Automated updates are pushed frequently (e.g. daily or weekly)
 > to keep pinned versions up-to-date.
-
-```yaml
-# ✅ CORRECT - Pinned to commit SHA with version comment
-uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
-uses: crazy-max/ghaction-import-gpg@e89d40939c28e39f97cf32126055eeae86ba74ec # v6.3.0
-
-# ❌ WRONG - Mutable tag reference
-uses: actions/checkout@v6
-```
+>
+> Since we are using a lock file, individual actions may refer to a tag in workflows, for readability.
+> The actions.lock file ensures sha pinning.
 
 ### Permission settings
 
