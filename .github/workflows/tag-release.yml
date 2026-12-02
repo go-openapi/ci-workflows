@@ -24,6 +24,11 @@ on:
         required: false
         default: 'https://raw.githubusercontent.com/go-openapi/ci-workflows/refs/heads/master/.cliff.toml'
         description: 'URL to the remote git-cliff config file (used if local config does not exist)'
+      max-commits:
+        type: string
+        required: false
+        default: '200'
+        description: 'Maximum number of commits listed in release notes (most recent first kept). Set to 0 for no limit'
 
 jobs:
   gh-release:
@@ -38,3 +43,4 @@ jobs:
       tag: ${{ github.ref_name }}
       cliff-config: ${{ inputs.cliff-config }}
       cliff-config-url: ${{ inputs.cliff-config-url }}
+      max-commits: ${{ inputs.max-commits }}
