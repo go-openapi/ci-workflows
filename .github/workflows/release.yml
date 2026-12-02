@@ -39,6 +39,11 @@ on:
         required: false
         default: https://raw.githubusercontent.com/go-openapi/ci-workflows/refs/heads/master/.cliff-monorepo.toml
         description: 'URL to the remote git-cliff template used to generate module-specific release notes'
+      max-commits:
+        type: string
+        required: false
+        default: '200'
+        description: 'Maximum number of commits listed in release notes (most recent first kept). Set to 0 for no limit'
 
 jobs:
   gh-release:
@@ -154,9 +159,20 @@ jobs:
           MODULE_PATHS: ${{ steps.detect-monorepo.outputs.bash-paths }}
           ROOT_MODULE: ${{ steps.detect-monorepo.outputs.root-module }}
           INPUT_MONOREPO_CLIFF_TEMPLATE: ${{ inputs.monorepo-cliff-template }}
+          MAX_COMMITS: ${{ inputs.max-commits }}
         run: |
           set -euo pipefail
           set -x
+
+          # Cap the number of commits processed by each git-cliff run (keeps the most recent ones).
+          # An empty value is rejected by git-cliff, so only export a positive number.
+          if [[ ! "${MAX_COMMITS}" =~ ^[0-9]+$ ]] ; then
+            echo "::error title=release-notes::max-commits must be a non-negative integer, got '${MAX_COMMITS}'"
+            exit 1
+          fi
+          if (( MAX_COMMITS > 0 )) ; then
+            export GIT_CLIFF__GIT__LIMIT_COMMITS="${MAX_COMMITS}"
+          fi
 
           LOCAL_TEMPLATE_LOCATION="${RUNNER_TEMP:-/tmp}/.cliff-monorepo.toml"
           ROOT_MODULE=$(echo "${ROOT_MODULE}"|sed -E 's/\/v[0-9]+$//')
@@ -300,15 +316,7 @@ jobs:
             cat "${tmp_dir}"/notes-*.md
           } > "${tmp_dir}/final-notes.md"
 
-          # Save to output
-          {
-            echo "content<<EOF"
-            cat "${tmp_dir}/final-notes.md"
-            echo 'EOF'
-          } >> "${GITHUB_OUTPUT}"
-
-          # Log notes
-          cat "${tmp_dir}/final-notes.md"
+          cp "${tmp_dir}/final-notes.md" "${RUNNER_TEMP}/release-notes.md"
 
           # Cleanup
           rm -rf "${tmp_dir}"
@@ -325,7 +333,20 @@ jobs:
           CONFIG_EXISTS: ${{ steps.check-config.outputs.exists }}
           CLIFF_CONFIG: ${{ inputs.cliff-config }}
           CLIFF_CONFIG_URL: ${{ inputs.cliff-config-url }}
+          MAX_COMMITS: ${{ inputs.max-commits }}
         run: |
+          set -euo pipefail
+
+          # Cap the number of commits processed by git-cliff (keeps the most recent ones).
+          # An empty value is rejected by git-cliff, so only export a positive number.
+          if [[ ! "${MAX_COMMITS}" =~ ^[0-9]+$ ]] ; then
+            echo "::error title=release-notes::max-commits must be a non-negative integer, got '${MAX_COMMITS}'"
+            exit 1
+          fi
+          if (( MAX_COMMITS > 0 )) ; then
+            export GIT_CLIFF__GIT__LIMIT_COMMITS="${MAX_COMMITS}"
+          fi
+
           if [[ "${CONFIG_EXISTS}" == "true" ]] ; then
             cliff_config_flag="--config ${CLIFF_CONFIG}"
           else
@@ -333,20 +354,58 @@ jobs:
           fi
 
           # shellcheck disable=SC2086 # we want the config flag to expand
-          NOTES=$(git-cliff \
+          git-cliff \
               ${cliff_config_flag} \
               --latest \
-              --with-tag-message "${TAG_MESSAGE}")
+              --with-tag-message "${TAG_MESSAGE}" \
+              --output "${RUNNER_TEMP}/release-notes.md"
+      -
+        name: Finalize release notes
+        # The notes are passed to the release action as a file (body_path), not as an input value:
+        # a large input is passed in an environment variable, and Linux rejects any single
+        # environment string over 128 KiB ("Argument list too long").
+        # GitHub also rejects a release body over 125000 characters, so we cap the file size.
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          MAX_COMMITS: ${{ inputs.max-commits }}
+        run: |
+          set -euo pipefail
 
-          {
-            echo "content<<EOF"
-            echo "${NOTES}"
-            echo 'EOF'
-          } >> "${GITHUB_OUTPUT}"
+          notes="${RUNNER_TEMP}/release-notes.md"
+          max_chars=120000
+
+          # Tell readers when the commit list was cut
+          if previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "${RELEASE_TAG}^" 2>/dev/null) ; then
+            total=$(git rev-list --count "${previous}..${RELEASE_TAG}")
+            if (( MAX_COMMITS > 0 && total > MAX_COMMITS )) ; then
+              echo "::warning title=release-notes::Release notes list the ${MAX_COMMITS} most recent of ${total} commits since ${previous}"
+              {
+                echo ""
+                echo "> [!NOTE]"
+                echo "> This release contains ${total} commits since ${previous}. Only the ${MAX_COMMITS} most recent are listed above."
+                echo "> Full list: https://github.com/${GITHUB_REPOSITORY}/compare/${previous}...${RELEASE_TAG}"
+              } >> "${notes}"
+            fi
+          fi
+
+          # Safety net for GitHub's limit on the release body
+          size=$(wc -m < "${notes}")
+          if (( size > max_chars )) ; then
+            echo "::warning title=release-notes::Release notes truncated from ${size} to ${max_chars} characters"
+            head -c "${max_chars}" "${notes}" > "${notes}.tmp"
+            {
+              echo ""
+              echo ""
+              echo "_(release notes truncated)_"
+            } >> "${notes}.tmp"
+            mv "${notes}.tmp" "${notes}"
+          fi
+
+          cat "${notes}"
       -
         name: Create github release
         uses: softprops/action-gh-release@v3.0.4
         with:
-          body: ${{ inputs.is-monorepo == 'true' && steps.notes-monorepo.outputs.content || steps.notes.outputs.content }}
+          body_path: ${{ runner.temp }}/release-notes.md
           tag_name: ${{ inputs.tag }}
           generate_release_notes: false # skip auto-generated release notes from github API

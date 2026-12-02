@@ -59,6 +59,11 @@ on:
         required: false
         default: 'https://raw.githubusercontent.com/go-openapi/ci-workflows/refs/heads/master/.cliff.toml'
         description: 'URL to the remote git-cliff config file (used if local config does not exist)'
+      max-commits:
+        type: string
+        required: false
+        default: '200'
+        description: 'Maximum number of commits listed in release notes (most recent first kept). Set to 0 for no limit'
       monorepo-cliff-template:
         type: string
         required: false
@@ -153,6 +158,7 @@ jobs:
       enable-tag-signing: ${{ inputs.enable-tag-signing }}
       cliff-config: ${{ inputs.cliff-config }}
       cliff-config-url: ${{ inputs.cliff-config-url }}
+      max-commits: ${{ inputs.max-commits }}
     secrets:
       gpg-private-key: ${{ secrets.gpg-private-key || secrets.CI_BOT_GPG_PRIVATE_KEY }}
       gpg-passphrase: ${{ secrets.gpg-passphrase || secrets.CI_BOT_GPG_PASSPHRASE }}
@@ -412,5 +418,6 @@ jobs:
       is-monorepo: 'true'
       cliff-config: ${{ inputs.cliff-config }}
       cliff-config-url: ${{ inputs.cliff-config-url }}
+      max-commits: ${{ inputs.max-commits }}
       monorepo-cliff-template: ${{ inputs.monorepo-cliff-template }}
       monorepo-cliff-template-url: ${{ inputs.monorepo-cliff-template-url }}

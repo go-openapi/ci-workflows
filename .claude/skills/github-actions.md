@@ -163,7 +163,7 @@ generated file, a value read back from one — can be poisoned. Before using it:
 ```yaml
 - name: Download report
   id: dl
-  uses: actions/download-artifact@<sha>
+  uses: actions/download-artifact@v8.0.2
   with:
     name: report
     run-id: ${{ github.event.workflow_run.run_id }}
