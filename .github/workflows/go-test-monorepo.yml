@@ -15,11 +15,14 @@ on:
         description: |
           Optional JSON string to define the test matrix, using keys: "os" and "go".
 
-          By default tests run a 6-way matrix running on os (linux,windows,macos)
+          By default tests run a 4-way matrix running on os (linux,windows)
           for the 2 latest go releases (stable, oldstable).
 
           The default matrix used is:
-          {"os":["ubuntu-latest","macos-latest","windows-latest"],"go": ["oldstable","stable"]}
+          {"os":["ubuntu-latest","windows-latest"],"go": ["oldstable","stable"]}
+
+          NOTE: we have unfortunately removed macos from the default matrix,
+          due to high credit usage and runner scarcity on github.
 
         type: string
         required: false
@@ -155,7 +158,7 @@ jobs:
       #
       # Mind the absence of a space after '"go":': a ": " sequence would end the plain
       # YAML scalar and the whole expression would fail to parse.
-      matrix: ${{ fromJSON(inputs.test-matrix || '{"os":["ubuntu-latest","macos-latest","windows-latest"],"go":["oldstable","stable"]}') }}
+      matrix: ${{ fromJSON(inputs.test-matrix || '{"os":["ubuntu-latest","windows-latest"],"go":["oldstable","stable"]}') }}
     steps:
       -
         uses: actions/checkout@v7.0.1
