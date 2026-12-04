@@ -66,6 +66,9 @@ jobs:
         with:
           persist-credentials: false
       -
+        name: Set up go.work
+        uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
+      -
         id: govulncheck
         uses: golang/govulncheck-action@v1.1.0
         with:

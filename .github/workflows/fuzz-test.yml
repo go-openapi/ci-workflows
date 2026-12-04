@@ -34,6 +34,9 @@ jobs:
           check-latest: true
           cache: true
       -
+        name: Set up go.work
+        uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
+      -
         name: Fuzz tests matrix
         id: get-fuzz-tests
         run: |
@@ -72,6 +75,9 @@ jobs:
           go-version: stable
           check-latest: true
           cache: true
+      -
+        name: Set up go.work
+        uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
       -
         name: Locate go fuzz cache
         run: |

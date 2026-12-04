@@ -107,9 +107,11 @@ jobs:
           check-latest: true
           cache: true
           cache-dependency-path: "**/go.sum"
+      - name: Set up go.work
+        uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
       - name: Detect go mono-repo
         id: detect-monorepo
-        uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.5.0
       - name: Update go.mod files for new release
         env:
           TARGET_TAG: ${{ inputs.target-tag }}
@@ -244,7 +246,7 @@ jobs:
             popd > /dev/null
           done
 
-          # Sync go.work if it exists.
+          # Sync go.work if it exists (committed, or copied from recommended.go.work.txt).
           #
           # This still needs the borrowed replace directives: "go work sync" resolves the requires of
           # every workspace module, and would trip over the tag we are preparing just as "tidy" does.
@@ -292,11 +294,19 @@ jobs:
           fi
           echo "::notice title=guard::No leftover replace directive"
 
+          # setup-go-work copied go.work from recommended.go.work.txt: keep the copy, and the
+          # go.work.sum that "go work sync" may write, out of the release pull request.
+          # create-pull-request commits untracked files too.
+          if [[ "${GO_WORK_SOURCE}" == "recommended" ]] ; then
+            echo "::notice title=cleanup::Removing go.work and go.work.sum copied from recommended.go.work.txt"
+            rm -f go.work go.work.sum
+          fi
+
           # Show what has changed
           echo "::notice title=changes::Git status after updates"
           git status --short
       - name: Configure bot credentials
-        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/bot-credentials@v1.5.0
         id: bot-credentials
         # For go-openapi repos (using secrets: inherit):
         #   Falls back to: CI_BOT_APP_ID, CI_BOT_APP_PRIVATE_KEY, CI_BOT_GPG_PRIVATE_KEY, etc.
@@ -328,7 +338,7 @@ jobs:
             **Changes:**
             - Updated inter-module dependencies to `${{ inputs.target-tag }}`
             - Ran `go mod tidy` on all modules
-            - Synced `go.work` (if present)
+            - Synced `go.work` (if present or created from `recommended.go.work.txt`)
 
             This PR will be auto-merged once all checks pass.
           token: ${{ steps.bot-credentials.outputs.app-token }}
@@ -381,7 +391,7 @@ jobs:
         run: gh pr review --approve "$PR_URL"
       - name: Wait for all workflow runs to complete
         if: ${{ needs.prepare-modules.outputs.pull-request-url != '' }}
-        uses: go-openapi/gh-actions/ci-jobs/wait-pending-jobs@v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/wait-pending-jobs@v1.5.0
         with:
           pr-url: ${{ env.PR_URL }}
           github-token: ${{ secrets.GITHUB_TOKEN }}

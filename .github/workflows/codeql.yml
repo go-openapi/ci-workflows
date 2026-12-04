@@ -26,6 +26,10 @@ jobs:
       with:
         persist-credentials: false
     -
+      name: Set up go.work
+      if: ${{ matrix.language == 'go' }}
+      uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
+    -
       # Initializes the CodeQL tools for scanning.
       name: Initialize CodeQL
       uses: github/codeql-action/init@v4.39.5

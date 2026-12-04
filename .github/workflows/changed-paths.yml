@@ -116,6 +116,7 @@ jobs:
           **/go.sum
           **/go.work
           **/go.work.sum
+          recommended.go.work.txt
           **/testdata/**
           .golangci.yml
           .golangci.yaml
