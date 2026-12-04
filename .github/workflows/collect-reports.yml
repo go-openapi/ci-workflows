@@ -48,7 +48,7 @@ jobs:
           path: reports/
       -
         name: Install go-junit-report
-        uses: go-openapi/gh-actions/install/go-junit-report@v1.4.22
+        uses: go-openapi/gh-actions/install/go-junit-report@v1.5.0
       -
         name: Convert test reports to a merged JUnit XML
         # NOTE: codecov test reports only support JUnit format at this moment. See https://docs.codecov.com/docs/test-analytics.
@@ -73,7 +73,7 @@ jobs:
           verbose: true
       -
         name: Install go-ctrf-json-reporter
-        uses: go-openapi/gh-actions/install/go-ctrf-json-reporter@v1.4.22
+        uses: go-openapi/gh-actions/install/go-ctrf-json-reporter@v1.5.0
       -
         name: Convert test reports to CTRF JSON
         # description: |

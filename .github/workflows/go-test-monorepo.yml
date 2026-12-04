@@ -98,9 +98,12 @@ jobs:
           cache: true
           cache-dependency-path: '**/go.sum'
       -
+        name: Set up go.work
+        uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
+      -
         name: Detect go mono-repo
         id: detect-monorepo
-        uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.5.0
       -
         name: golangci-lint [monorepo]
         # golangci-action v9.1+ has an experimental built-in mono repo detection setup.
@@ -194,12 +197,15 @@ jobs:
           cache: true
           cache-dependency-path: '**/go.sum'
       -
+        name: Set up go.work
+        uses: go-openapi/gh-actions/ci-jobs/setup-go-work@v1.5.0
+      -
         name: Detect go version capabilities
         id: detect-go-version
-        uses: go-openapi/gh-actions/ci-jobs/detect-go-version@v1.4.22
+        uses: go-openapi/gh-actions/ci-jobs/detect-go-version@v1.5.0
       -
         name: Install gotestsum
-        uses: go-openapi/gh-actions/install/gotestsum@v1.4.22
+        uses: go-openapi/gh-actions/install/gotestsum@v1.5.0
       -
         name: Ensure TMP is created on windows runners
         # On windows, some tests require testing.TempDir to reside on the same drive as the code.
@@ -227,7 +233,7 @@ jobs:
         #
         # This requires:
         # * go.work properly initialized with use of all known modules
-        # * go.work committed to git
+        # * go.work committed to git, or copied from recommended.go.work.txt by setup-go-work
         env:
           EXTRA_FLAGS: ${{ inputs.extra-flags }}
           WANTS_NORACE: ${{ inputs.no-race }}

@@ -154,12 +154,12 @@ The `auto-merge.yml` workflow handles two bot types:
 - `.golangci.yml` - Linter configuration (many linters disabled to match go-openapi style)
 - `.cliff.toml` - Release notes generation configuration
 - `.github/dependabot.yaml` - Dependency update configuration
-- `go.work` - Go workspace tying root and `sample-monorepo` modules together
+- `recommended.go.work.txt` - Go workspace tying root and `sample-monorepo` modules together; copy it to the gitignored `go.work`
 - `go.mod` - Requires Go 1.24.0
 
 ## Important Notes
 
 - Action versions are pinned to commit SHAs in `.github/workflows/actions.lock`; workflows refer to full semver tags
 - Permissions are explicitly granted at job level to follow least-privilege principle
-- This repo is a mono-repo (`go.work`) with a `sample-monorepo` submodule used to exercise the CI workflows against a multi-module layout; it's primarily YAML workflows
+- This repo is a mono-repo (`recommended.go.work.txt`, copied to `go.work`) with a `sample-monorepo` submodule used to exercise the CI workflows against a multi-module layout; it's primarily YAML workflows
 - The `local-*` workflows serve as both tests and documentation of proper usage

@@ -123,7 +123,13 @@ jobs:
 
 * go-test-monorepo.yml: go unit tests, with support for go mono-repos (same features)
 
->NOTE: for mono-repos, the workflow works best with go1.25 and go.work declaring all your modules and committed to git.
+>NOTE: for mono-repos, the workflow works best with go1.25 and a workspace file declaring all your modules.
+>Declare the workspace in one of two ways:
+>
+>* commit `recommended.go.work.txt` at the repo root, and add `go.work` and `go.work.sum` to `.gitignore`.
+>  Every job that deals with modules copies it to `go.work` before running.
+>  Developers run `cp recommended.go.work.txt go.work` once after cloning.
+>* commit `go.work`. A committed `go.work` wins when both files exist.
 
 ### Security 
 
