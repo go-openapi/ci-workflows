@@ -404,7 +404,7 @@ jobs:
           cat "${notes}"
       -
         name: Create github release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           body_path: ${{ runner.temp }}/release-notes.md
           tag_name: ${{ inputs.tag }}
