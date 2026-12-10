@@ -103,7 +103,7 @@ jobs:
         uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.5.0
       -
         name: Install git-cliff
-        uses: taiki-e/install-action@v2.90.14
+        uses: taiki-e/install-action@v2.90.16
         with:
           tool: git-cliff
       -
