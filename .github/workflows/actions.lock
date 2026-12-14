@@ -19,7 +19,7 @@ workflows:
         - 'dorny/paths-filter@v4.0.3'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.6'
         - 'go-openapi/gh-actions@v1.5.0'
     '.github/workflows/collect-coverage.yml':
         - 'actions/checkout@v7.0.1'
@@ -77,12 +77,12 @@ workflows:
         - 'actions/setup-go@v7.1.0'
         - 'go-openapi/gh-actions@v1.5.0'
         - 'softprops/action-gh-release@v3.0.5'
-        - 'taiki-e/install-action@v2.90.16'
+        - 'taiki-e/install-action@v2.90.19'
     '.github/workflows/scanner.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'aquasecurity/trivy-action@v0.36.0'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.6'
         - 'go-openapi/gh-actions@v1.5.0'
         - 'golang/govulncheck-action@v1.1.0'
     '.github/workflows/tag-release.yml': []
@@ -197,9 +197,9 @@ dependencies:
         commit: 'sha1-6bab24b098e0b692d679d59f97d73b9297c96c18'
         owner_id: 151565802
         repo_id: 699541203
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.6':
+        ref: 'v4.39.6'
+        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
         owner_id: 9919
         repo_id: 259445878
     'go-openapi/gh-actions@285d940659e17cd0e2946a1ecd3b90c4d326def7':
@@ -239,8 +239,8 @@ dependencies:
         commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
         owner_id: 2242
         repo_id: 204253808
-    'taiki-e/install-action@v2.90.16':
-        ref: 'v2.90.16'
-        commit: 'sha1-ba5e746c23a7afe3397118297613968c6e2d46e6'
+    'taiki-e/install-action@v2.90.19':
+        ref: 'v2.90.19'
+        commit: 'sha1-b1bff72f9b577aab3eca17ec2d85fb5926c2c457'
         owner_id: 43724913
         repo_id: 442947557
