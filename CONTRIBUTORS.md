@@ -4,11 +4,11 @@
 
 | Total Contributors | Total Contributions |
 | --- | --- |
-| 3  | 134  |
+| 3  | 135  |
 
 | Username | All Time Contribution Count | All Commits |
 | --- | --- | --- |
-| @fredbi | 132 | <https://github.com/go-openapi/ci-workflows/commits?author=fredbi> |
+| @fredbi | 133 | <https://github.com/go-openapi/ci-workflows/commits?author=fredbi> |
 | @Copilot | 1 | <https://github.com/go-openapi/ci-workflows/commits?author=Copilot> |
 | @Totara-thib | 1 | <https://github.com/go-openapi/ci-workflows/commits?author=Totara-thib> |
 
