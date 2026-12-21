@@ -77,7 +77,7 @@ workflows:
         - 'actions/setup-go@v7.1.0'
         - 'go-openapi/gh-actions@v1.5.1'
         - 'softprops/action-gh-release@v3.0.6'
-        - 'taiki-e/install-action@v2.91.1'
+        - 'taiki-e/install-action@v2.91.3'
     '.github/workflows/scanner.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -239,8 +239,8 @@ dependencies:
         commit: 'sha1-76df9a0d4636bcedaa4271df5a97749b18adabf5'
         owner_id: 2242
         repo_id: 204253808
-    'taiki-e/install-action@v2.91.1':
-        ref: 'v2.91.1'
-        commit: 'sha1-062d82859d20a0f57c83c675991076a8024f2d02'
+    'taiki-e/install-action@v2.91.3':
+        ref: 'v2.91.3'
+        commit: 'sha1-501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c'
         owner_id: 43724913
         repo_id: 442947557
