@@ -103,7 +103,7 @@ jobs:
         uses: go-openapi/gh-actions/ci-jobs/detect-go-monorepo@v1.5.1
       -
         name: Install git-cliff
-        uses: taiki-e/install-action@v2.91.4
+        uses: taiki-e/install-action@v2.91.5
         with:
           tool: git-cliff
       -
@@ -408,7 +408,7 @@ jobs:
           cat "${notes}"
       -
         name: Create github release
-        uses: softprops/action-gh-release@v3.0.6
+        uses: softprops/action-gh-release@v3.1.0
         with:
           body_path: ${{ runner.temp }}/release-notes.md
           tag_name: ${{ inputs.tag }}
