@@ -11,8 +11,8 @@
 #
 #   Invariant for the steps below: no value read from a file or artifact is
 #   ever expanded through a `${{ }}` shell sink, and artifact-derived file
-#   names are always handled NUL-delimited / quoted (find -print0 | xargs -0,
-#   or read -r with quoted use).
+#   names are always handled NUL-delimited (find -print0 | xargs -0), or read
+#   by go-ctrf-json-reporter from the reports/ directory, never by the shell.
 
 name: Collect test reports
 
@@ -48,7 +48,7 @@ jobs:
           path: reports/
       -
         name: Install go-junit-report
-        uses: go-openapi/gh-actions/install/go-junit-report@v1.5.1
+        uses: go-openapi/gh-actions/install/go-junit-report@v1.6.0
       -
         name: Convert test reports to a merged JUnit XML
         # NOTE: codecov test reports only support JUnit format at this moment. See https://docs.codecov.com/docs/test-analytics.
@@ -73,7 +73,7 @@ jobs:
           verbose: true
       -
         name: Install go-ctrf-json-reporter
-        uses: go-openapi/gh-actions/install/go-ctrf-json-reporter@v1.5.1
+        uses: go-openapi/gh-actions/install/go-ctrf-json-reporter@v1.6.0
       -
         name: Convert test reports to CTRF JSON
         # description: |
@@ -92,24 +92,20 @@ jobs:
             appVersion="${PUSH_SHA}"
           fi
 
-          # reconstruct platform information from the file name
-          while read -r report ; do
-            reformated=$(echo "${report##*/}"|sed -E 's/(go)([[:digit:]]+)\.([[:digit:]]+)/\1\2\3/') # e.g. go1.24 becomes go124
-            mapfile -d'.' -t -s 2 -n 2 split < <(echo "$reformated") # skip the first 2 parts, stop on 2 more parts
-            envstring="${split[0]}"
-            osPlatform="${envstring%-*}"
-            osRelease="${envstring##*-}"
-
-            # this is a best effort only: tests may be cancelled upstream and produce incorrect reports
-            go-ctrf-json-reporter \
-              -quiet \
-              -appName "${appName}" \
-              -appVersion "${appVersion}" \
-              -buildNumber "${buildNumber}" \
-              -osPlatform "${osPlatform}" \
-              -osRelease "${osRelease}" \
-              -output "./reports/ctrf_report_${osPlatform}_${osRelease}.json" < "${report}" || true
-          done < <(find reports -name \*.json)
+          # -match reads the platform from the file name, e.g. unit.report.ubuntu-latest-stable.json
+          #
+          # Reports are always written for failed tests: the command then exits with 1, which must not
+          # prevent the next step from publishing them.
+          #
+          # This also ignores conversion errors, e.g. when tests are cancelled upstream: see the log.
+          go-ctrf-json-reporter \
+            -appName "${appName}" \
+            -appVersion "${appVersion}" \
+            -buildNumber "${buildNumber}" \
+            -runId "${buildNumber}" \
+            -match '^unit\.report\.(?P<osPlatform>.+)-(?P<osRelease>[^-]+)\.json$' \
+            -output 'reports/ctrf_report_{osPlatform}_{osRelease}.json' \
+            reports || true
 
       # NOTE: at this moment, we don't upload CTRF reports as artifacts.
       # Some of the CTRF reports are therefore not available (flaky tests, history, ...).
