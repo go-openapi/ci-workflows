@@ -103,6 +103,8 @@ jobs:
     if: ${{ needs.changes.outputs.changed == 'true' }}
 
     strategy:
+      # Let every job finish when one fails: a cancelled job does not upload its test report.
+      fail-fast: false
       # Read straight from the inputs: routing it through a job output would make the
       # matrix depend on that job having run, and lint is now skippable.
       #
