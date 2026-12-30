@@ -35,7 +35,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'github-community-projects/contributors@v2.0.21'
         - 'go-openapi/gh-actions@v1.6.0'
-        - 'peter-evans/create-pull-request@v8.1.4'
+        - 'peter-evans/create-pull-request@v8.1.5'
     '.github/workflows/doc-changed.yml': []
     '.github/workflows/fuzz-test.yml':
         - 'actions/cache@v6.1.0'
@@ -71,13 +71,13 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'go-openapi/gh-actions@v1.6.0'
-        - 'peter-evans/create-pull-request@v8.1.4'
+        - 'peter-evans/create-pull-request@v8.1.5'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'go-openapi/gh-actions@v1.6.0'
         - 'softprops/action-gh-release@v3.1.1'
-        - 'taiki-e/install-action@v2.91.9'
+        - 'taiki-e/install-action@v2.91.10'
     '.github/workflows/scanner.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -229,9 +229,9 @@ dependencies:
         commit: 'sha1-7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6'
         owner_id: 35628013
         repo_id: 232539879
-    'peter-evans/create-pull-request@v8.1.4':
-        ref: 'v8.1.4'
-        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
+    'peter-evans/create-pull-request@v8.1.5':
+        ref: 'v8.1.5'
+        commit: 'sha1-e5b5aa8e18f676760a46ca8f5678522165749f77'
         owner_id: 18365890
         repo_id: 197176365
     'softprops/action-gh-release@v3.1.1':
@@ -239,8 +239,8 @@ dependencies:
         commit: 'sha1-4b16ca36ffa01f3b44351ceb81325d21f48602d5'
         owner_id: 2242
         repo_id: 204253808
-    'taiki-e/install-action@v2.91.9':
-        ref: 'v2.91.9'
-        commit: 'sha1-22bcfa50df7492e061fabef284e558f934ac863e'
+    'taiki-e/install-action@v2.91.10':
+        ref: 'v2.91.10'
+        commit: 'sha1-fa9a24974447b01f323a039fb99616ba813a2037'
         owner_id: 43724913
         repo_id: 442947557
